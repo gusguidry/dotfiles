@@ -1,3 +1,6 @@
+# Repo documentation, not a target file - must not land in $HOME.
+README.md
+
 # Machine-local state that must never be shared between machines.
 # fish_variables holds universal variables with absolute paths baked in
 # (fish_user_paths etc.); completions are generated.
