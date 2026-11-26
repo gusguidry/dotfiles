@@ -1,0 +1,94 @@
+{{- $brew := "/opt/homebrew" -}}
+{{- if and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "amd64") -}}
+{{-   $brew = "/usr/local" -}}
+{{- else if eq .chezmoi.os "linux" -}}
+{{-   $brew = "/home/linuxbrew/.linuxbrew" -}}
+{{- end -}}
+# Commands to run in interactive sessions can go here
+
+# VIM-keybindings
+if status is-interactive
+    set fish_cursor_default block
+    set fish_cursor_insert line
+    set fish_cursor_visual block
+    set fish_cursor_replace_one underscore
+end
+
+# yazi
+function y
+    set tmp (mktemp -t "yazi-cwd.XXXXXX")
+    yazi $argv --cwd-file="$tmp"
+    if set cwd (command cat -- "$tmp"); and [ -n "$cwd" ]; and [ "$cwd" != "$PWD" ]
+        builtin cd -- "$cwd"
+    end
+    rm -f -- "$tmp"
+end
+
+# XDG Base Directory Specification
+set -gx XDG_DATA_HOME "$HOME/.local/share"
+set -gx XDG_CONFIG_HOME "$HOME/.config"
+set -gx XDG_STATE_HOME "$HOME/.local/state"
+set -gx XDG_CACHE_HOME "$HOME/.cache"
+
+# Environment variables
+set -gx EDITOR nvim
+set -gx MANPAGER "sh -c 'col -bx | bat -l man -p'"
+set -x DOCKER_HOST "unix://$HOME/.colima/default/docker.sock"
+
+# XDG-compliant tool paths
+set -gx DOCKER_CONFIG "$XDG_CONFIG_HOME/docker"
+set -gx GNUPGHOME "$XDG_DATA_HOME/gnupg"
+set -gx GOPATH "$XDG_DATA_HOME/go"
+set -gx GEM_HOME "$XDG_DATA_HOME/gem"
+set -gx GEM_SPEC_CACHE "$XDG_CACHE_HOME/gem"
+set -gx BUNDLE_USER_CONFIG "$XDG_CONFIG_HOME/bundle"
+set -gx BUNDLE_USER_CACHE "$XDG_CACHE_HOME/bundle"
+set -gx BUNDLE_USER_PLUGIN "$XDG_DATA_HOME/bundle"
+set -gx RUSTUP_HOME "$XDG_DATA_HOME/rustup"
+set -gx PASSWORD_STORE_DIR "$XDG_DATA_HOME/pass"
+set -gx NPM_CONFIG_USERCONFIG "$XDG_CONFIG_HOME/npm/npmrc"
+
+# wget: keep hsts file off $HOME
+function wget
+    command wget --hsts-file="$XDG_DATA_HOME/wget-hsts" $argv
+end
+
+# Dotfiles management (chezmoi; source repo at ~/.dotfiles)
+abbr --add cm chezmoi
+
+# Abbreviations
+abbr --add cat bat
+abbr --add find fd
+abbr --add firefox librewolf
+abbr --add grep rg
+abbr --add htop btm
+abbr --add isync mbsync
+abbr --add ls 'eza -a'
+abbr --add mail neomutt
+abbr --add mutt neomutt
+abbr --add neofetch fastfetch
+abbr --add ping gping
+abbr --add sxiv nsxiv
+abbr --add top btm
+abbr --add music termusic
+abbr --add circumflex clx
+
+set -gx FZF_DEFAULT_COMMAND 'rg --files --hidden --follow --glob "!.git"'
+set -gx FZF_CTRL_T_COMMAND $FZF_DEFAULT_COMMAND
+fzf --fish | source
+
+set -gx _ZO_ECHO 1
+zoxide init fish | source
+alias cd z
+
+# PATH
+# Home-relative paths use $HOME so they resolve at shell startup, not apply time.
+fish_add_path $HOME/.local/bin
+fish_add_path {{ $brew }}/bin
+{{- range $dir := list ".antigravity/antigravity/bin" ".antigravity-ide/antigravity-ide/bin" }}
+{{- if stat (joinPath $.chezmoi.homeDir $dir) }}
+fish_add_path $HOME/{{ $dir }}
+{{- end }}
+{{- end }}
+
+eval ({{ $brew }}/bin/brew shellenv fish)

@@ -1,0 +1,64 @@
+# --- General Settings ---
+auto-reload yes
+reload-time 60              # minutes between automatic reloads
+reload-threads 10           # parallel fetches; ~120 feeds is slow single-threaded
+download-timeout 10         # don't let one dead feed stall a reload
+download-retries 2
+prepopulate-query-feeds yes # query feeds are filled at startup, not on first open
+error-log "~/.local/share/newsboat/error.log"
+
+cleanup-on-quit yes
+
+browser "open '%u'"
+confirm-exit yes
+datetime-format %Y-%m-%d
+text-width 80
+scrolloff 3
+
+# --- List & Title Formats ---
+feedlist-format "%4i %n %11u %t"
+articlelist-format "%4i %f %D  %?T?|%-20T|  ?%t"
+articlelist-title-format "%T (%u unread, %t total)"
+
+# --- Neutral Color Palette ---
+# Everything is `default` fg/bg plus attributes, so newsboat inherits iTerm2's
+# active profile and reads correctly in both basic dark and basic light.
+# color <element> <fg> <bg> [<attribute> ...]
+color background            default default
+color listnormal            default default
+color listnormal_unread     default default bold
+color listfocus             default default reverse
+color listfocus_unread      default default reverse bold
+color title                 default default reverse bold
+color info                  default default reverse
+color hint-key              default default reverse bold
+color hint-keys-delimiter   default default reverse
+color hint-separator        default default reverse bold
+color hint-description      default default reverse
+color article               default default
+color end-of-text-marker    default default dim
+
+# Highlights for specific text
+highlight article "^(Feed|Title):.*$"  default default bold
+highlight article "^(Author|Date):.*$" default default dim
+highlight article "^(Link):.*$"        default default underline
+
+# --- Navigation Binds ---
+bind-key g home
+bind-key G end
+bind-key j down
+bind-key k up
+bind-key h quit
+bind-key l open
+
+# Vim-style feed navigation
+bind-key J next-feed articlelist
+bind-key K prev-feed articlelist
+bind-key f goto-url
+bind-key Q hard-quit
+
+# --- Media Macros (prefix is `,` -- so ,v / ,d / ,a) ---
+# Backgrounded so they don't take over the TUI; macOS has no setsid.
+macro v set browser "mpv --no-terminal '%u' >/dev/null 2>&1 &" ; open-in-browser ; set browser "open '%u'" -- "play in mpv"
+macro d set browser "yt-dlp -P ~/Movies/YouTube '%u' >/dev/null 2>&1 &" ; open-in-browser ; set browser "open '%u'" -- "download video"
+macro a set browser "yt-dlp -P ~/Downloads --embed-metadata -xic -f bestaudio/best '%u' >/dev/null 2>&1 &" ; open-in-browser ; set browser "open '%u'" -- "download audio"
