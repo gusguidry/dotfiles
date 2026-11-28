@@ -63,6 +63,9 @@ set -gx RUSTUP_HOME "$XDG_DATA_HOME/rustup"
 set -gx CARGO_HOME "$XDG_DATA_HOME/cargo"
 set -gx PASSWORD_STORE_DIR "$XDG_DATA_HOME/pass"
 set -gx NPM_CONFIG_USERCONFIG "$XDG_CONFIG_HOME/npm/npmrc"
+# Default Brewfile for every `brew bundle` command, from any directory
+# (an explicit --file= still wins). Kept in sync by functions/brew.fish.
+set -gx HOMEBREW_BUNDLE_FILE "$XDG_CONFIG_HOME/homebrew/Brewfile"
 
 # wget: keep hsts file off $HOME
 function wget
