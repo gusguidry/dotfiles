@@ -14,6 +14,7 @@ from `dot status`, so the rest of `$HOME` is ignored by default.
 ## Everyday use
 
 ```sh
+brew bundle dump --force --file=~/.config/homebrew/Brewfile   # after installing/removing packages
 dot status
 dot add ~/.config/foo/config
 dot commit -m "..."
@@ -30,7 +31,8 @@ dot sparse-checkout set --no-cone '/*' '!/README.md'   # keep this README out of
 dot checkout          # move aside anything it refuses to overwrite, then retry
 ```
 
-Then `ya pkg install` to fetch the yazi plugins and flavor pinned in
+Then `brew bundle --file=~/.config/homebrew/Brewfile` to install every
+formula and app, and `ya pkg install` to fetch the yazi plugins and flavor pinned in
 `.config/yazi/package.toml` (they aren't tracked here).
 
 ## Per-machine differences

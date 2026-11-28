@@ -1,0 +1,300 @@
+tap "akdev1l/apps"
+tap "domt4/autoupdate", "https://github.com/DomT4/homebrew-autoupdate.git"
+tap "oven-sh/bun", trusted: true
+tap "sandreas/tap", trusted: true
+# Companion library to apr, the Apache Portable Runtime library
+brew "apr-util"
+# Extendable version manager with support for Ruby, Node.js, Erlang & more
+brew "asdf"
+# MPEG-4 command-line tool
+brew "atomicparsley"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
+# Clone of cat(1) with syntax highlighting and Git integration
+brew "bat"
+# Toolchain of the web
+brew "biome"
+# Yet another cross-platform graphical process/system monitor
+brew "bottom"
+# YAML Parser
+brew "libyaml"
+# Powerful command-line bookmark manager
+brew "buku"
+# Incredibly fast JavaScript runtime, bundler, test runner, and package manager
+brew "bun"
+# Versatile and fast Unicode/ASCII/ANSI graphics renderer
+brew "chafa"
+# Play, record, convert, and stream select audio and video codecs
+brew "ffmpeg"
+# Hacker News in your terminal
+brew "circumflex"
+# Container runtimes on MacOS (and Linux) with minimal setup
+brew "colima"
+# Pack, ship and run any application as a lightweight container
+brew "docker"
+# Docker CLI plugin for extended build capabilities with BuildKit
+brew "docker-buildx"
+# Isolated development environments using Docker
+brew "docker-compose"
+# Modern, maintained replacement for ls
+brew "eza"
+# Like neofetch, but much faster because written mostly in C
+brew "fastfetch"
+# Simple, fast and user-friendly alternative to find
+brew "fd"
+# Command-line encoder frontend for libfdk-aac
+brew "fdk-aac-encoder"
+# User-friendly command-line shell for UNIX-like operating systems
+brew "fish"
+# Libraries to talk to Microsoft SQL Server and Sybase databases
+brew "freetds"
+# Command-line fuzzy finder written in Go
+brew "fzf"
+# GitHub command-line tool
+brew "gh"
+# Distributed revision control system
+brew "git"
+# GNU multiple precision arithmetic library
+brew "gmp"
+# GNU Privacy Guard (OpenPGP)
+brew "gnupg"
+# Open source programming language to build simple/reliable/efficient software
+brew "go"
+# Ping, but with a graph
+brew "gping"
+# Post-modern modal text editor
+brew "helix"
+# CLI email client written in Rust
+brew "himalaya"
+# Configurable static site generator
+brew "hugo"
+# Tools and libraries to manipulate images in select formats
+brew "imagemagick"
+# Synchronize a maildir with an IMAP server
+brew "isync"
+# Lightweight and flexible command-line JSON processor
+brew "jq"
+# CLI calendar application
+brew "khal"
+# Console carddav client
+brew "khard"
+# Simple terminal UI for git commands
+brew "lazygit"
+# Pager program similar to more
+brew "less"
+# Postgres C API library
+brew "libpq"
+# Language Server for the Lua language
+brew "lua-language-server"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
+# Generate a markdown TOC (table of contents) with Remarkable
+brew "markdown-toc"
+# Language Server Protocol for Markdown
+brew "marksman"
+# Mac App Store command-line interface
+brew "mas"
+# Deep clean and optimize your Mac
+brew "mole"
+# Music Player Daemon
+brew "mpd"
+# Media player based on MPlayer and mplayer2
+brew "mpv"
+# SMTP client that can be used as an SMTP plugin for Mutt
+brew "msmtp"
+# Interactive cheatsheet tool for the command-line
+brew "navi"
+# E-mail reader with support for Notmuch, NNTP and much more
+brew "neomutt"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
+# RSS/Atom feed reader for text terminals
+brew "newsboat"
+# Graphical client for the Soulseek peer-to-peer network
+brew "nicotine-plus"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node@22"
+# Create, run, and share large language models (LLMs)
+brew "ollama"
+# Open source suite of directory software
+brew "openldap"
+# OpenBSD freely-licensed SSH connectivity tools
+brew "openssh"
+# Swiss-army knife of markup format conversion
+brew "pandoc"
+# Display directories as trees (with optional color/HTML output)
+brew "tree"
+# Password manager
+brew "pass"
+# Pass extension for managing one-time-password tokens
+brew "pass-otp"
+# General-purpose scripting language
+brew "php"
+# Execute binaries from Python packages in isolated environments
+brew "pipx"
+# Paste PNG into files
+brew "pngpaste"
+# PDF rendering library (based on the xpdf-3.0 code base)
+brew "poppler"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.13"
+# Tools for and transforming and inspecting PDF files
+brew "qpdf"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# Safe, concurrent, practical language
+brew "rust"
+# Opinionated Lua code formatter
+brew "stylua"
+# Open source continuous file synchronization application
+brew "syncthing"
+# Very fast implementation of tldr in Rust
+brew "tealdeer"
+# Music Player TUI written in Rust
+brew "termusic"
+# Free software distribution for the TeX typesetting system
+brew "texlive"
+# Terminal multiplexer
+brew "tmux"
+# Lightweight BitTorrent client
+brew "transmission-cli"
+# Simple terminal image viewer written in Rust
+brew "viu"
+# Internet file retriever
+brew "wget"
+# Lookup tool for domain names and other internet resources
+brew "whois"
+# Check your $HOME for unwanted files and directories
+brew "xdg-ninja"
+# Blazing fast terminal file manager written in Rust, based on async I/O
+brew "yazi"
+# Suite of barcodes-reading tools
+brew "zbar"
+# Shell extension to navigate your filesystem faster
+brew "zoxide"
+# Real-time type-ahead completion for Zsh
+brew "zsh-autocomplete"
+# Fish-like fast/unobtrusive autosuggestions for zsh
+brew "zsh-autosuggestions"
+# Additional completion definitions for zsh
+brew "zsh-completions"
+# Fish shell like syntax highlighting for zsh
+brew "zsh-syntax-highlighting"
+# m4b-tool is a command line utility to merge, split and chapterize audiobook files such as mp3, ogg, flac, m4a or m4b
+brew "sandreas/tap/m4b-tool"
+# Control every piece of your controller
+cask "8bitdo-ultimate-software-v2"
+# Memory training application
+cask "anki"
+# 3D creation suite
+cask "blender"
+# Multi-platform Bitcoin and Liquid wallet
+cask "blockstream"
+# E-books management software
+cask "calibre"
+# Anthropic's official Claude AI desktop app
+cask "claude"
+# Terminal-based AI coding assistant
+cask "claude-code"
+# Tool to run Windows software
+cask "crossover"
+# Server and cloud storage browser
+cask "cyberduck"
+# Frontend for browsing and launching games from your multi-platform collection
+cask "es-de"
+# Web browser
+cask "firefox"
+cask "font-jetbrains-mono-nerd-font"
+# Audio player
+cask "foobar2000"
+# Disk space cleaner that finds and deletes duplicated and similar files
+cask "gemini"
+# Desktop client for GitHub repositories
+cask "github"
+# 2D and 3D game engine
+cask "godot"
+# Virtual globe
+cask "google-earth-pro"
+# AI teammates that work across your apps and tools
+cask "grok-bot"
+# Extensible coding agent for the terminal
+cask "grok-build"
+# Speech to text application
+cask "handy"
+# Automated organisation
+cask "hazel"
+# Chromium-based web browser
+cask "helium-browser"
+# Open-source desktop AI agent
+cask "hermes-desktop"
+# Vector graphics editor
+cask "inkscape"
+# App for (re)signing iOS apps and bundling them
+cask "ios-app-signer"
+# Terminal emulator as alternative to Apple's Terminal app
+cask "iterm2"
+# Enable generative AI features in iTerm2
+cask "itermai"
+# Find shortcuts for any installed application
+cask "keyclu"
+# GPU-based terminal emulator
+cask "kitty"
+# Free and open-source painting and sketching program
+cask "krita"
+# Web browser
+cask "akdev1l/apps/librewolf", trusted: true
+# Speech recognition tool
+cask "macwhisper"
+# Untraceable cryptocurrency wallet
+cask "monero-wallet"
+# VPN client
+cask "mullvad-vpn"
+# Music tagger
+cask "musicbrainz-picard"
+# Open-source software for live streaming and screen recording
+cask "obs"
+# Document editor
+cask "onlyoffice"
+# Verify system files structure, run miscellaneous maintenance and more
+cask "onyx"
+# Cross-platform GUI for youtube-dl made in Electron and node.js
+cask "open-video-downloader"
+# Audiobook manager for Audible users
+cask "openaudible"
+# Local-first alternative to Logitech Options+ for HID++ devices
+cask "openlogi"
+# WebKit based web browser
+cask "orion"
+# Image editor
+cask "photocraft"
+# Business phone for professionals, teams, and companies
+cask "quo"
+# Video game digital distribution service
+cask "steam"
+# Messaging app with a focus on speed and security
+cask "telegram"
+# Unpacks archive files
+cask "the-unarchiver"
+# Web browser focusing on security
+cask "tor-browser"
+# Open-source BitTorrent client
+cask "transmission"
+# Companion app for the Trezor hardware wallet
+cask "trezor-suite"
+# Menu bar toolkit with keep-awake, system monitor and volume mixer
+cask "vorssaint"
+mas "1Blocker", id: 1365531024
+mas "Dark Reader for Safari", id: 1438243180
+mas "Final Cut Pro", id: 424389933
+mas "iMovie", id: 408981434
+mas "LINE", id: 539883307
+mas "Mail Signature", id: 1595342317
+mas "Outread", id: 778846279
+mas "Refined GitHub", id: 1519867270
+mas "RSS Button for Safari", id: 1437501942
+mas "StopTheMadness Pro", id: 6471380298
+mas "Xcode", id: 497799835
+go "github.com/go-shiori/shiori"
+cargo "himalaya-tui", source: "https://github.com/pimalaya/himalaya-tui.git"
+npm "lighthouse"
+npm "tailwindcss"
