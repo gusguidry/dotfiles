@@ -6,7 +6,7 @@
 # shared between machines). Existence is checked at shell startup, so
 # installing a toolchain later just works.
 for dir in $HOME/.local/bin \
-           $HOME/.cargo/bin \
+           $HOME/.local/share/cargo/bin \
            $HOME/.antigravity/antigravity/bin \
            $HOME/.antigravity-ide/antigravity-ide/bin
     test -d $dir; and fish_add_path --global $dir
@@ -48,7 +48,7 @@ set -gx XDG_CACHE_HOME "$HOME/.cache"
 # Environment variables
 set -gx EDITOR nvim
 set -gx MANPAGER "sh -c 'col -bx | bat -l man -p'"
-set -x DOCKER_HOST "unix://$HOME/.colima/default/docker.sock"
+set -gx DOCKER_HOST "unix://$HOME/.config/colima/default/docker.sock"
 
 # XDG-compliant tool paths
 set -gx DOCKER_CONFIG "$XDG_CONFIG_HOME/docker"
@@ -60,6 +60,7 @@ set -gx BUNDLE_USER_CONFIG "$XDG_CONFIG_HOME/bundle"
 set -gx BUNDLE_USER_CACHE "$XDG_CACHE_HOME/bundle"
 set -gx BUNDLE_USER_PLUGIN "$XDG_DATA_HOME/bundle"
 set -gx RUSTUP_HOME "$XDG_DATA_HOME/rustup"
+set -gx CARGO_HOME "$XDG_DATA_HOME/cargo"
 set -gx PASSWORD_STORE_DIR "$XDG_DATA_HOME/pass"
 set -gx NPM_CONFIG_USERCONFIG "$XDG_CONFIG_HOME/npm/npmrc"
 
