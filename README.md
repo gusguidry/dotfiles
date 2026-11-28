@@ -41,8 +41,7 @@ Homebrew prefix exists), and anything machine-specific goes in an untracked
 
 ## What is not tracked
 
-- SSH private keys. Each machine gets its own key; only `.ssh/config` is shared.
-  `.ssh/id_*` is also listed in the repo's `info/exclude` as a backstop.
+- Anything in `.ssh`. Each machine gets its own key and its own config.
 - Machine-local fish state: `fish_variables` (absolute paths baked in) and
   generated `completions/`.
 
