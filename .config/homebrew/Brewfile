@@ -227,8 +227,6 @@ cask "hazel"
 cask "helium-browser"
 # Open-source desktop AI agent
 cask "hermes-desktop"
-# Vector graphics editor
-cask "inkscape"
 # App for (re)signing iOS apps and bundling them
 cask "ios-app-signer"
 # Terminal emulator as alternative to Apple's Terminal app
