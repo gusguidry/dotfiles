@@ -1,16 +1,10 @@
-{{- $brew := "/opt/homebrew" -}}
-{{- if and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "amd64") -}}
-{{-   $brew = "/usr/local" -}}
-{{- else if eq .chezmoi.os "linux" -}}
-{{-   $brew = "/home/linuxbrew/.linuxbrew" -}}
-{{- end -}}
 # Commands to run in interactive sessions can go here
 
 # PATH
 # --global keeps these out of the universal $fish_user_paths, which persists
 # absolute paths into fish_variables (machine-local state, deliberately not
-# shared between machines). Existence is checked at shell startup rather than
-# at chezmoi-apply time, so installing a toolchain later just works.
+# shared between machines). Existence is checked at shell startup, so
+# installing a toolchain later just works.
 for dir in $HOME/.local/bin \
            $HOME/.cargo/bin \
            $HOME/.antigravity/antigravity/bin \
@@ -19,8 +13,12 @@ for dir in $HOME/.local/bin \
 end
 
 # Homebrew: sets HOMEBREW_* and adds both bin and sbin to PATH.
-if test -x {{ $brew }}/bin/brew
-    eval ({{ $brew }}/bin/brew shellenv fish)
+# First prefix that exists wins: Apple Silicon, Intel Mac, Linux.
+for brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew
+    if test -x $brew
+        $brew shellenv fish | source
+        break
+    end
 end
 
 # VIM-keybindings
@@ -70,8 +68,7 @@ function wget
     command wget --hsts-file="$XDG_DATA_HOME/wget-hsts" $argv
 end
 
-# Dotfiles management (chezmoi; source repo at ~/.dotfiles)
-abbr --add cm chezmoi
+# Dotfiles: bare git repo, see functions/dot.fish
 
 # Abbreviations
 abbr --add cat bat

@@ -1,40 +1,47 @@
 # dotfiles
 
-Managed with [chezmoi](https://chezmoi.io).
+Plain files at their real paths, tracked in a bare git repo whose work tree
+is `$HOME`. No tool to install, no renamed files.
 
-- **Source repo:** `~/Developer/dotfiles` (set via `sourceDir` in `~/.config/chezmoi/chezmoi.toml`)
-- **Target:** `$HOME`
+- **Git dir:** `~/.local/share/dotfiles` (nothing extra in `~`)
+- **Work tree:** `$HOME`
+- **Command:** `dot` (fish function in `.config/fish/functions/dot.fish`), which is
+  `git --git-dir=$HOME/.local/share/dotfiles --work-tree=$HOME`
 
-`~/Developer` is Syncthing-managed, so this repo is listed in
-`~/Developer/.stignore`. Syncthing leaves it alone and git/GitHub syncs it
-instead: a git object store written by two devices at once can corrupt.
-Add the same ignore rule on any other machine.
+Only files you explicitly `dot add` are tracked, and untracked files are hidden
+from `dot status`, so the rest of `$HOME` is ignored by default.
 
 ## Everyday use
 
 ```sh
-chezmoi add <file>     # start managing a file
-chezmoi edit <file>    # edit the source version
-chezmoi diff           # preview pending changes
-chezmoi apply          # write changes to $HOME
-chezmoi cd             # drop into the source repo for git work
+dot status
+dot add ~/.config/foo/config
+dot commit -m "..."
+dot push
 ```
-
-`cm` is abbreviated to `chezmoi` in fish.
 
 ## New machine
 
 ```sh
-brew install chezmoi
-chezmoi init --apply git@github.com:gusguidry/dotfiles.git
+git clone --bare git@github.com:gusguidry/dotfiles.git ~/.local/share/dotfiles
+alias dot='git --git-dir=$HOME/.local/share/dotfiles --work-tree=$HOME'
+dot config status.showUntrackedFiles no
+dot sparse-checkout set --no-cone '/*' '!/README.md'   # keep this README out of ~
+dot checkout          # move aside anything it refuses to overwrite, then retry
 ```
 
-## Templating
+## Per-machine differences
 
-`dot_config/fish/config.fish.tmpl` resolves the Homebrew prefix per platform
-(`/opt/homebrew` on Apple Silicon, `/usr/local` on Intel,
-`/home/linuxbrew/.linuxbrew` on Linux) and only adds optional PATH entries
-when the directories actually exist on the target machine.
+No templating. Configs branch at runtime (`config.fish` picks whichever
+Homebrew prefix exists), and anything machine-specific goes in an untracked
+`*.local` file that the tracked config includes.
+
+## What is not tracked
+
+- SSH private keys. Each machine gets its own key; only `.ssh/config` is shared.
+  `.ssh/id_*` is also listed in the repo's `info/exclude` as a backstop.
+- Machine-local fish state: `fish_variables` (absolute paths baked in) and
+  generated `completions/`.
 
 ## Tools
 
@@ -66,6 +73,6 @@ when the directories actually exist on the target machine.
 
 ## Note
 
-This repo is public — never commit secrets. Machine-local state is excluded in
-`.chezmoiignore`. Secrets belong in `pass` and should be pulled into templates
-at apply time, e.g. `{{ (pass "some/secret") }}`.
+This repo is public — never commit secrets. Secrets belong in `pass`; read
+them at runtime (e.g. `pass show some/secret`) instead of writing them into a
+tracked file.
