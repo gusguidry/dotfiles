@@ -1,0 +1,71 @@
+# ~/.config/yt-dlp/config
+# ---------------------------------------------------------------------
+# PATHS & NAMING
+# ---------------------------------------------------------------------
+-P home:~/Movies/YouTube
+-P temp:~/.cache/yt-dlp
+-o "%(uploader)s/%(upload_date>%Y-%m-%d)s - %(title)s [%(id)s].%(ext)s"
+--trim-filenames 180
+--no-overwrites
+--continue
+
+# ---------------------------------------------------------------------
+# FORMAT SELECTION
+# Hard-capped at 1080p. Delete the [height<=1080] filters if you want
+# whatever the server has; change 1080 to 2160 for 4K.
+# ---------------------------------------------------------------------
+-f "bv*[height<=1080]+ba/b[height<=1080]/bv*+ba/b"
+-S "res,fps,hdr:12,vcodec:av01:vp9.2:vp9:h264,channels,acodec:opus:aac,lang"
+--merge-output-format mkv
+
+# ---------------------------------------------------------------------
+# METADATA — everything lives inside the file, nothing loose on disk
+# ---------------------------------------------------------------------
+--embed-metadata
+--embed-chapters
+--embed-thumbnail
+--convert-thumbnails jpg
+--embed-subs
+--sub-langs "en.*,-live_chat"
+--embed-info-json
+--xattrs
+
+# ---------------------------------------------------------------------
+# SPONSORBLOCK — marks segments as chapters, doesn't cut anything.
+# Swap to --sponsorblock-remove sponsor,selfpromo,interaction if you
+# want them actually gone (this forces a remux).
+# ---------------------------------------------------------------------
+--sponsorblock-mark all
+
+# ---------------------------------------------------------------------
+# RELIABILITY
+# ---------------------------------------------------------------------
+--concurrent-fragments 4
+--retries 10
+--fragment-retries 20
+--retry-sleep fragment:exp=1:30
+--file-access-retries 5
+--socket-timeout 20
+--throttled-rate 100K
+
+# ---------------------------------------------------------------------
+# BEHAVIOR
+# A bare URL from a playlist page grabs one video, not 400.
+# Use the `pl` alias below when you actually want the playlist.
+# ---------------------------------------------------------------------
+--no-playlist
+--ignore-errors
+--no-warnings
+
+# ---------------------------------------------------------------------
+# ALIASES — invoke as `yt-dlp --mp3 URL`, `yt-dlp --pl URL`, etc.
+# ---------------------------------------------------------------------
+--alias mp3 "-x --audio-format mp3 --audio-quality 0 -o '%(uploader)s - %(title)s.%(ext)s'"
+--alias flac "-x --audio-format flac -o '%(uploader)s - %(title)s.%(ext)s'"
+--alias pl "--yes-playlist -o '%(playlist_title)s/%(playlist_index)03d - %(title)s [%(id)s].%(ext)s'"
+--alias sub "--download-archive ~/.config/yt-dlp/archive.txt --yes-playlist --playlist-end 20 --dateafter now-6months"
+--alias 4k "-f 'bv*[height<=2160]+ba/b'"
+--alias small "-f 'bv*[height<=720]+ba/b'"
+--alias mp4 "--merge-output-format mp4 --remux-video mp4 --no-embed-info-json"
+--alias cookies "--cookies-from-browser firefox"
+--alias peek "--simulate --print '%(title)s | %(duration_string)s | %(uploader)s'"

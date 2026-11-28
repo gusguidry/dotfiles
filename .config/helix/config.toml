@@ -1,0 +1,40 @@
+theme = "gruvbox"
+
+[editor]
+rulers = [80]
+text-width = 80
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+[editor.soft-wrap]
+enable = true
+wrap-at-text-width = true
+
+[keys.normal]
+# Line motions
+0 = "goto_line_start"
+"^" = "goto_first_nonwhitespace"
+"$" = "goto_line_end"
+
+# Select current line (Vim's Shift+v). Chain with d/y for line delete/yank.
+V = "extend_to_line_bounds"
+
+# Character deletion (Vim's x/X)
+x = "delete_char_forward"
+X = "delete_char_backward"
+
+# Insert at first non-whitespace character (Vim's I)
+I = ["goto_first_nonwhitespace", "insert_mode"]
+
+# Yank whole line (Vim's Y / yy)
+Y = ["extend_to_line_bounds", "yank", "collapse_selection"]
+
+# U = redo (already Helix's default; kept explicit for clarity)
+U = "redo"
+
+# Save and quit
+"Z" = { Z = ":wq", Q = ":q!" }
+

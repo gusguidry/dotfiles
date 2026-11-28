@@ -1,0 +1,55 @@
+[[language]]
+name = "markdown"
+scope = "source.md"
+file-types = ["md", "markdown", "txt"]
+text-width = 80
+rulers = [80]
+soft-wrap = { enable = true, wrap-at-text-width = true }
+
+[[language]]
+name = "gitcommit"
+scope = "text.git.commit"
+file-types = ["COMMIT_EDITMSG"]
+text-width = 80
+rulers = [80]
+soft-wrap = { enable = true, wrap-at-text-width = true }
+
+[[language]]
+name = "latex"
+scope = "source.tex"
+file-types = ["tex"]
+text-width = 80
+rulers = [80]
+soft-wrap = { enable = true, wrap-at-text-width = true }
+
+[[language]]
+name = "typst"
+scope = "source.typst"
+file-types = ["typ"]
+text-width = 80
+rulers = [80]
+soft-wrap = { enable = true, wrap-at-text-width = true }
+
+[[language]]
+name = "rst"
+scope = "source.rst"
+file-types = ["rst"]
+text-width = 80
+rulers = [80]
+soft-wrap = { enable = true, wrap-at-text-width = true }
+
+[[language]]
+name = "asciidoc"
+scope = "source.asciidoc"
+file-types = ["adoc", "asciidoc"]
+text-width = 80
+rulers = [80]
+soft-wrap = { enable = true, wrap-at-text-width = true }
+
+[[language]]
+name = "org"
+scope = "source.org"
+file-types = ["org"]
+text-width = 80
+rulers = [80]
+soft-wrap = { enable = true, wrap-at-text-width = true }
