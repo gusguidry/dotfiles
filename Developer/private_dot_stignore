@@ -1,0 +1,5 @@
+.DS_Store
+
+// chezmoi source repo: synced via git/GitHub, not Syncthing.
+// A git object store written by two devices at once can corrupt.
+/dotfiles

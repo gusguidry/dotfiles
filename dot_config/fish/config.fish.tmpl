@@ -6,6 +6,23 @@
 {{- end -}}
 # Commands to run in interactive sessions can go here
 
+# PATH
+# --global keeps these out of the universal $fish_user_paths, which persists
+# absolute paths into fish_variables (machine-local state, deliberately not
+# shared between machines). Existence is checked at shell startup rather than
+# at chezmoi-apply time, so installing a toolchain later just works.
+for dir in $HOME/.local/bin \
+           $HOME/.cargo/bin \
+           $HOME/.antigravity/antigravity/bin \
+           $HOME/.antigravity-ide/antigravity-ide/bin
+    test -d $dir; and fish_add_path --global $dir
+end
+
+# Homebrew: sets HOMEBREW_* and adds both bin and sbin to PATH.
+if test -x {{ $brew }}/bin/brew
+    eval ({{ $brew }}/bin/brew shellenv fish)
+end
+
 # VIM-keybindings
 if status is-interactive
     set fish_cursor_default block
@@ -80,15 +97,3 @@ fzf --fish | source
 set -gx _ZO_ECHO 1
 zoxide init fish | source
 alias cd z
-
-# PATH
-# Home-relative paths use $HOME so they resolve at shell startup, not apply time.
-fish_add_path $HOME/.local/bin
-fish_add_path {{ $brew }}/bin
-{{- range $dir := list ".antigravity/antigravity/bin" ".antigravity-ide/antigravity-ide/bin" }}
-{{- if stat (joinPath $.chezmoi.homeDir $dir) }}
-fish_add_path $HOME/{{ $dir }}
-{{- end }}
-{{- end }}
-
-eval ({{ $brew }}/bin/brew shellenv fish)

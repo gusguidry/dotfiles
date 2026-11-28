@@ -1,0 +1,18 @@
+// Syncthing ignore patterns for ~/.ssh
+// First match wins, so the include (!) comes first.
+
+// Public keys and known_hosts are safe to share between machines.
+!*.pub
+
+// Private keys must never leave this machine. SSH keys should be
+// per-machine; share the public half and authorize it on each host.
+id_*
+*_rsa
+*_dsa
+*_ecdsa
+*_ed25519
+*.pem
+*.key
+
+// Agent sockets are per-boot runtime state.
+agent
