@@ -30,6 +30,9 @@ dot sparse-checkout set --no-cone '/*' '!/README.md'   # keep this README out of
 dot checkout          # move aside anything it refuses to overwrite, then retry
 ```
 
+Then `ya pkg install` to fetch the yazi plugins and flavor pinned in
+`.config/yazi/package.toml` (they aren't tracked here).
+
 ## Per-machine differences
 
 No templating. Configs branch at runtime (`config.fish` picks whichever
